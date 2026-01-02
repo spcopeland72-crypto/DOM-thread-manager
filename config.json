@@ -1,0 +1,33 @@
+{
+  "model_presets": {
+    "gpt": { "turn_window": 18 },
+    "claude": { "turn_window": 28 },
+    "perplexity": { "turn_window": 12 }
+  },
+  "surfaces": {
+    "chat.openai.com": "gpt",
+    "claude.ai": "claude",
+    "www.perplexity.ai": "perplexity"
+  },
+  "selectors": {
+    "gpt": {
+      "container": "main",
+      "messages": "[data-message-author-role]",
+      "userMessage": "[data-message-author-role='user']",
+      "assistantMessage": "[data-message-author-role='assistant']"
+    },
+    "claude": {
+      "container": "[data-testid='conversation-turn']",
+      "messages": "[data-testid='conversation-turn']",
+      "userMessage": "[data-testid='conversation-turn']:has(.font-semibold)",
+      "assistantMessage": "[data-testid='conversation-turn']:not(:has(.font-semibold))"
+    },
+    "perplexity": {
+      "container": ".conversation-container",
+      "messages": ".message",
+      "userMessage": ".message.user",
+      "assistantMessage": ".message.assistant"
+    }
+  }
+}
+

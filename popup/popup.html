@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Thread Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Thread Manager</h1>
+      <div class="status" id="status">Ready</div>
+    </header>
+    
+    <section class="thread-info" id="threadInfo">
+      <div class="info-row">
+        <span>Surface:</span>
+        <span id="surface">-</span>
+      </div>
+      <div class="info-row">
+        <span>Thread ID:</span>
+        <span id="threadId" class="mono">-</span>
+      </div>
+      <div class="info-row">
+        <span>Turn Count:</span>
+        <span id="turnCount">-</span>
+      </div>
+    </section>
+    
+    <section class="actions">
+      <button id="extractBtn" class="btn btn-primary">Extract Thread</button>
+      <button id="exportBtn" class="btn btn-secondary" disabled>Export to File</button>
+    </section>
+    
+    <section class="import" id="importSection">
+      <h2>Import Thread</h2>
+      <p class="import-description">Upload or paste a thread record to recreate it in the DOM for testing</p>
+      
+      <div class="import-methods">
+        <div class="import-method">
+          <label class="file-input-label">
+            <input type="file" id="fileInput" accept=".json" style="display: none;">
+            <span class="btn btn-secondary">Upload JSON File</span>
+          </label>
+        </div>
+        
+        <div class="import-method">
+          <textarea id="pasteInput" placeholder="Or paste thread record JSON here..." class="paste-textarea"></textarea>
+          <button id="pasteBtn" class="btn btn-secondary">Import from Paste</button>
+        </div>
+      </div>
+      
+      <div class="import-status" id="importStatus" style="display: none;"></div>
+    </section>
+    
+    <section class="truncation" id="truncationSection" style="display: none;">
+      <h2>Truncate Thread</h2>
+      
+      <div class="truncation-control">
+        <label>
+          Keep last <input type="number" id="keepCount" min="1" value="10"> turns
+        </label>
+        <button id="truncateBtn" class="btn btn-danger">Remove Older Turns</button>
+      </div>
+      
+      <div class="truncation-preview" id="preview">
+        <p>Select how many turns to keep. All turns before that point will be removed from DOM.</p>
+      </div>
+    </section>
+    
+    <section class="turns-list" id="turnsList" style="display: none;">
+      <h2>Thread Turns</h2>
+      <div id="turnsContainer" class="turns-container"></div>
+    </section>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
+
